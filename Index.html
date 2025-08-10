@@ -1,0 +1,172 @@
+<!DOCTYPE html><html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ulang Tahun</title>
+<style>
+    body {
+        margin: 0;
+        background: linear-gradient(135deg, #ffd6f9, #e8b8ff);
+        overflow: hidden;
+        text-align: center;
+        font-family: 'Comic Sans MS', cursive;
+        animation: bgPulse 6s ease-in-out infinite;
+    }
+    @keyframes bgPulse {
+        0%, 100% { background: linear-gradient(135deg, #ffd6f9, #e8b8ff); }
+        50% { background: linear-gradient(135deg, #ffe6fa, #f1ccff); }
+    }
+    h1 {
+        font-size: 40px;
+        color: #c2185b;
+        text-shadow: 2px 2px #f8bbd0;
+        animation: wave 3s ease-in-out infinite;
+    }
+    @keyframes wave {
+        0%, 100% { transform: rotate(0deg); }
+        25% { transform: rotate(2deg); }
+        75% { transform: rotate(-2deg); }
+    }
+    .balloon {
+        position: absolute;
+        bottom: -150px;
+        width: 60px;
+        height: 80px;
+        border-radius: 50%;
+        animation: rise 8s infinite ease-in;
+    }
+    @keyframes rise {
+        0% { transform: translateY(0) scale(1) rotate(0deg); opacity: 1; }
+        100% { transform: translateY(-110vh) scale(1.2) rotate(360deg); opacity: 0; }
+    }
+    .cake {
+        position: relative;
+        margin: 80px auto 20px auto;
+        width: 200px;
+        height: 150px;
+        background: #ff99cc;
+        border-radius: 10px;
+        animation: bounce 1.5s infinite, glow 2s infinite alternate;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    }
+    @keyframes glow {
+        0% { box-shadow: 0 0 20px #ff99cc; }
+        100% { box-shadow: 0 0 40px #ff66b2; }
+    }
+    .candle {
+        position: absolute;
+        top: -40px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 20px;
+        height: 40px;
+        background: #ffe066;
+        border-radius: 5px;
+    }
+    .flame {
+        position: absolute;
+        top: -20px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 20px;
+        height: 20px;
+        background: radial-gradient(circle, #ffeb3b, #ff9800);
+        border-radius: 50%;
+        animation: flicker 0.4s infinite alternate, flameMove 1s infinite ease-in-out;
+    }
+    @keyframes flameMove {
+        0%, 100% { transform: translateX(-50%) scale(1); }
+        50% { transform: translateX(-50%) scale(1.1); }
+    }
+    @keyframes bounce {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-20px); }
+    }
+    @keyframes flicker {
+        0% { opacity: 1; }
+        100% { opacity: 0.7; }
+    }
+    #message {
+        font-size: 50px;
+        color: #7b1fa2;
+        display: none;
+        margin-top: 20px;
+        text-shadow: 2px 2px #f3e5f5;
+        animation: fadeIn 2s ease-in-out forwards, scaleUp 1s ease-in-out infinite alternate;
+    }
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+    @keyframes scaleUp {
+        from { transform: scale(1); }
+        to { transform: scale(1.05); }
+    }
+    .confetti {
+        position: absolute;
+        width: 10px;
+        height: 10px;
+        background-color: red;
+        animation: fall 4s linear infinite;
+    }
+    @keyframes fall {
+        0% { transform: translateY(0) rotate(0); }
+        100% { transform: translateY(100vh) rotate(360deg); }
+    }
+    .star {
+        position: absolute;
+        width: 5px;
+        height: 5px;
+        background: white;
+        border-radius: 50%;
+        animation: twinkle 2s infinite ease-in-out;
+    }
+    @keyframes twinkle {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.3; }
+    }
+</style>
+</head>
+<body>
+    <h1>🎉 Happy Birthday 🎉</h1>
+    <div class="cake">
+        <div class="candle"></div>
+        <div class="flame"></div>
+    </div>
+    <div id="message">Happy Birthday!</div><script>
+    function showMessage(){
+        document.getElementById('message').style.display = 'block';
+    }
+    // Balon
+    for(let i=0; i<15; i++){
+        let b = document.createElement('div');
+        b.className = 'balloon';
+        b.style.left = Math.random() * 100 + 'vw';
+        b.style.background = `radial-gradient(circle at 30% 30%, hsl(${Math.random()*360}, 70%, 80%), hsl(${Math.random()*360}, 70%, 60%))`;
+        b.style.animationDuration = (5 + Math.random() * 5) + 's';
+        document.body.appendChild(b);
+    }
+    // Confetti
+    for(let i=0; i<60; i++){
+        let c = document.createElement('div');
+        c.className = 'confetti';
+        c.style.left = Math.random() * 100 + 'vw';
+        c.style.backgroundColor = `hsl(${Math.random()*360}, 100%, 50%)`;
+        c.style.animationDuration = (2 + Math.random()*3) + 's';
+        document.body.appendChild(c);
+    }
+    // Stars
+    for(let i=0; i<40; i++){
+        let s = document.createElement('div');
+        s.className = 'star';
+        s.style.left = Math.random() * 100 + 'vw';
+        s.style.top = Math.random() * 100 + 'vh';
+        s.style.animationDelay = (Math.random() * 2) + 's';
+        document.body.appendChild(s);
+    }
+    // Auto tampilkan pesan tanpa tombol
+    setTimeout(showMessage, 2000);
+</script>
+
+</body>
+</html>
